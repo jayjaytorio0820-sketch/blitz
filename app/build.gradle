@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.jayjay.blitz'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.jayjay.blitz'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        jj {
+            storeFile file('blitz.jks')
+            storePassword 'blitz12345'
+            keyAlias 'blitz'
+            keyPassword 'blitz12345'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.jj }
+        release { minifyEnabled false; signingConfig signingConfigs.jj }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources { noCompress 'woff2' }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
